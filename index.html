@@ -32,7 +32,12 @@ footer { padding: 0 0 30px; font: 12px/1.5 Arial, sans-serif; color: #52705a; }
 .art svg { width: min(70%, 280px); }
 }
 </style>
-<meta property="og:title" content="Sproutellect — Coming soon"><meta property="og:description" content="Practice accounting and economics one concept at a time."><link rel="canonical" href="https://sproutellect.com/"></head>
+<meta property="og:title" content="Sproutellect — Coming soon"><meta property="og:description" content="Practice accounting and economics one concept at a time."><link rel="canonical" href="https://sproutellect.com/"><style>
+.launch-time {margin:1.2rem 0 0;font:600 clamp(10px,1.2vw,14px)/1.5 system-ui,sans-serif;letter-spacing:.04em}
+#launch-clock {display:block;font-size:clamp(13px,3.5vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;word-spacing:.06em}
+@media(max-width:480px){#launch-clock{font-size:3.65vw}}
+</style>
+</head>
 <body>
 <div class="shell">
 <header><div class="brand">Sproutellect</div><div class="status">Coming soon</div></header>
@@ -41,6 +46,7 @@ footer { padding: 0 0 30px; font: 12px/1.5 Arial, sans-serif; color: #52705a; }
 <p class="eyebrow">Built for business students</p>
 <h1>Learn on your terms.</h1>
 <p class="lead">Practice accounting and economics one concept at a time.</p>
+<div class="launch-time"><time datetime="2027-01-01T07:00:00-05:00">Jan 1, 2027 · 7 AM ET</time><span role="timer" aria-label="Time until announcement" id="launch-clock"></span></div>
 <a class="note" href="https://docs.google.com/forms/d/e/1FAIpQLSc6yw8RWfoi7k3XsoUqIooNU0gXQ4vIFqYiI1i6xtaf_c7GCA/viewform?usp=header">Join the waitlist</a>
 </div>
 <div class="art" aria-hidden="true">
@@ -57,5 +63,27 @@ footer { padding: 0 0 30px; font: 12px/1.5 Arial, sans-serif; color: #52705a; }
 </div></section></main>
 <footer>Sproutellect &bull; Coming soon</footer>
 </div>
+<script>
+(() => {
+  const end = Date.parse('2027-01-01T07:00:00-05:00');
+  const timer = document.getElementById('launch-clock');
+  let timeout;
+  function tick() {
+    clearTimeout(timeout);
+    const ms = end - Date.now();
+    if (ms <= 0) {
+      timer.parentElement.hidden = true;
+      document.removeEventListener('visibilitychange', tick);
+      return;
+    }
+    const s = Math.ceil(ms / 1000);
+    timer.textContent = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60]
+      .map((n,i) => String(n).padStart(2,'0') + 'dhms'[i]).join(' ');
+    timeout = setTimeout(tick, ms % 1000 || 1000);
+  }
+  document.addEventListener('visibilitychange', tick);
+  tick();
+})();
+</script>
 </body>
 </html>
